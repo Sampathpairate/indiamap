@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import CBSEMap from "../components/CBSEMap.jsx";
+import IndiaMap from "../components/IndiaMap";
 
 import { 
   ArrowRight, ShieldCheck, School, ChevronRight, Activity, Target, 
@@ -275,11 +276,16 @@ const PublicHome: React.FC<PublicHomeProps> = ({ onLoginClick }) => {
         </div>
       </section>
 
-      {/* India map */}
-      <section className="py-20 px-6 bg-gradient-to-b from-white to-blue-50">
-        <div className="max-w-7xl mx-auto">
-          <CBSEMap />
-        </div>
+      {/* India Interactive Map Section */}
+      <section className="h-screen py-20 px-6 bg-gradient-to-b from-white to-blue-50">
+        <IndiaMap 
+          title="CBSE Presence Across India"
+          showLegend={true}
+          onStateClick={(stateName) => {
+            console.log('Selected state:', stateName);
+            // Add navigation to state dashboard here
+          }}
+        />
       </section>
 
       {/* Footer */}
